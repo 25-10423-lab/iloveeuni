@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -441,13 +440,30 @@
         maxHp: 100,
         startMana: 100,
         color: 'from-red-500/20 to-orange-500/10 border-red-400/50',
-        desc: '강력한 근접 공격과 견고한 방어 스킬을 가진 전열 캐릭터',
-        // [랜덤 계수 수정 영역] 딜 계수 최대 30 기준, 방어/힐 계수 밸런스 조정
+        desc: '강력한 근접 공격과 견고한 방어, 마나 수급까지 갖춘 전열 캐릭터',
+        // 1. 전사 (공격A, 공격B, 마나회복B, 방어B)
         skills: [
-          { id: 'w1', name: '강타', type: 'attack', cost: 15, min: 13, max: 19, icon: '🗡️', desc: '단일 대상에게 물리 피해' },
-          { id: 'w2', name: '회전 베기', type: 'attack', cost: 25, min: 19, max: 28, icon: '💥', desc: '강력한 일격을 가함' },
-          { id: 'w3', name: '철벽 방어', type: 'shield', cost: 15, min: 12, max: 20, icon: '🛡️', desc: '대상에게 보호막 부여' },
-          { id: 'w4', name: '응급 처치', type: 'heal', cost: 18, min: 10, max: 16, icon: '🩹', desc: '대상의 체력 소량 회복' },
+          { id: 'w1', name: '회전 베기 (A)', type: 'attack', tier: 'A', cost: 25, min: 19, max: 30, icon: '💥', desc: '강력한 일격을 가함' },
+          { id: 'w2', name: '강타 (B)', type: 'attack', tier: 'B', cost: 14, min: 11, max: 18, icon: '🗡️', desc: '단일 대상에게 물리 피해' },
+          { id: 'w3', name: '투기 집중 (B)', type: 'mana', tier: 'B', cost: 0, min: 14, max: 22, icon: '💧', desc: '개인 마나 회복' },
+          { id: 'w4', name: '철벽 방어 (B)', type: 'shield', tier: 'B', cost: 14, min: 12, max: 20, icon: '🛡️', desc: '개인에게 보호막(중첩)' },
+        ],
+      },
+      paladin: {
+        id: 'paladin',
+        name: '성기사',
+        icon: '🛡️',
+        imageUrl: '', // 예: './images/paladin.png'
+        maxHp: 120,
+        startMana: 110,
+        color: 'from-amber-500/20 to-yellow-500/10 border-amber-400/50',
+        desc: '파티 전체 방어막과 회복으로 아군을 지키는 든든한 수호자',
+        // 2. 성기사 (공격B, 방어A, 마나회복B, 힐B)
+        skills: [
+          { id: 'p1', name: '신성 타격 (B)', type: 'attack', tier: 'B', cost: 14, min: 11, max: 17, icon: '🔨', desc: '빛의 힘으로 대상 공격' },
+          { id: 'p2', name: '수호의 장막 (A)', type: 'shield', tier: 'A', cost: 24, min: 28, max: 44, icon: '🛡️', desc: '보스전 전원 N빵 / 친선전 개인 보호막' },
+          { id: 'p3', name: '신성한 기도 (B)', type: 'mana', tier: 'B', cost: 0, min: 14, max: 22, icon: '💧', desc: '개인 마나 회복' },
+          { id: 'p4', name: '빛의 축복 (B)', type: 'heal', tier: 'B', cost: 16, min: 12, max: 20, icon: '✨', desc: '개인 체력 회복' },
         ],
       },
       mage: {
@@ -459,29 +475,12 @@
         startMana: 90,
         color: 'from-purple-500/20 to-indigo-500/10 border-purple-400/50',
         desc: '강력한 마법 폭발로 큰 피해를 입히는 원거리 딜러',
-        // [랜덤 계수 수정 영역] 딜 계수 최대 30 기준, 방어/힐 계수 밸런스 조정
+        // 3. 마법사 (공격A, 공격B, 마나회복B, 힐B)
         skills: [
-          { id: 'm1', name: '화염구', type: 'attack', cost: 18, min: 14, max: 21, icon: '🔥', desc: '타오르는 불꽃으로 피해' },
-          { id: 'm2', name: '번개 낙하', type: 'attack', cost: 28, min: 20, max: 28, icon: '⚡', desc: '막대한 마법 피해' },
-          { id: 'm3', name: '마나 장벽', type: 'shield', cost: 15, min: 10, max: 18, icon: '💠', desc: '마나로 보호막 생성' },
-          { id: 'm4', name: '마력 재생', type: 'heal', cost: 20, min: 10, max: 16, icon: '🌟', desc: '대상의 체력을 회복' },
-        ],
-      },
-      paladin: {
-        id: 'paladin',
-        name: '성기사',
-        icon: '🛡️',
-        imageUrl: '', // 예: './images/paladin.png'
-        maxHp: 120,
-        startMana: 110,
-        color: 'from-amber-500/20 to-yellow-500/10 border-amber-400/50',
-        desc: '공격과 방어, 회복을 모두 겸비한 든든한 수호자',
-        // [랜덤 계수 수정 영역] 딜 계수 최대 30 기준, 방어/힐 계수 밸런스 조정
-        skills: [
-          { id: 'p1', name: '신성 타격', type: 'attack', cost: 16, min: 13, max: 18, icon: '🔨', desc: '빛의 힘으로 대상 공격' },
-          { id: 'p2', name: '수호의 방패', type: 'shield', cost: 18, min: 16, max: 24, icon: '🛡️', desc: '두꺼운 보호막 부여' },
-          { id: 'p3', name: '빛의 축복', type: 'heal', cost: 20, min: 14, max: 22, icon: '✨', desc: '따뜻한 빛으로 회복' },
-          { id: 'p4', name: '심판의 창', type: 'attack', cost: 24, min: 17, max: 25, icon: '⚡', desc: '적에게 강력한 피해' },
+          { id: 'm1', name: '번개 낙하 (A)', type: 'attack', tier: 'A', cost: 28, min: 20, max: 30, icon: '⚡', desc: '막대한 마법 피해' },
+          { id: 'm2', name: '화염구 (B)', type: 'attack', tier: 'B', cost: 15, min: 12, max: 19, icon: '🔥', desc: '타오르는 불꽃으로 피해' },
+          { id: 'm3', name: '마나 순환 (B)', type: 'mana', tier: 'B', cost: 0, min: 15, max: 24, icon: '💧', desc: '개인 마나 회복' },
+          { id: 'm4', name: '마력 재생 (B)', type: 'heal', tier: 'B', cost: 16, min: 10, max: 16, icon: '🌟', desc: '개인 체력 회복' },
         ],
       },
       priest: {
@@ -492,30 +491,13 @@
         maxHp: 130,
         startMana: 120,
         color: 'from-emerald-500/20 to-teal-500/10 border-emerald-400/50',
-        desc: '뛰어난 치유력과 보호막으로 파티의 생존을 책임지는 힐러',
-        // [랜덤 계수 수정 영역] 딜 계수 최대 30 기준, 방어/힐 계수 밸런스 조정
+        desc: '전체 회복과 마나 지원으로 파티의 생존을 책임지는 힐러',
+        // 4. 사제 (힐A, 힐B, 마나회복A, 마나회복B)
         skills: [
-          { id: 'pr1', name: '성스러운 빛', type: 'heal', cost: 16, min: 15, max: 22, icon: '💚', desc: '대상의 체력을 크게 회복' },
-          { id: 'pr2', name: '대치유', type: 'heal', cost: 26, min: 20, max: 30, icon: '💖', desc: '막대한 체력을 회복' },
-          { id: 'pr3', name: '성역의 보호', type: 'shield', cost: 18, min: 14, max: 22, icon: '🫧', desc: '아군에게 보호막 부여' },
-          { id: 'pr4', name: '정화의 화살', type: 'attack', cost: 15, min: 13, max: 18, icon: '🏹', desc: '적에게 신성 피해' },
-        ],
-      },
-      archer: {
-        id: 'archer',
-        name: '궁수',
-        icon: '🏹',
-        imageUrl: '', // 예: './images/archer.png'
-        maxHp: 80,
-        startMana: 95,
-        color: 'from-lime-500/20 to-green-500/10 border-lime-400/50',
-        desc: '날카로운 화살과 빠른 연사로 적을 제압하는 원거리 딜러',
-        // [랜덤 계수 수정 영역] 딜 계수 최대 30 기준, 방어/힐 계수 밸런스 조정
-        skills: [
-          { id: 'a1', name: '정밀 사격', type: 'attack', cost: 14, min: 12, max: 19, icon: '🎯', desc: '급소를 노린 정확한 사격' },
-          { id: 'a2', name: '연속 화살', type: 'attack', cost: 24, min: 18, max: 26, icon: '🏹', desc: '화살을 퍼부어 큰 피해' },
-          { id: 'a3', name: '바람의 회피', type: 'shield', cost: 14, min: 10, max: 16, icon: '🍃', desc: '바람의 장막으로 보호' },
-          { id: 'a4', name: '사냥꾼의 휴식', type: 'heal', cost: 16, min: 8, max: 14, icon: '🌿', desc: '체력을 가볍게 회복' },
+          { id: 'pr1', name: '대치유 (A)', type: 'heal', tier: 'A', cost: 26, min: 32, max: 48, icon: '💖', desc: '보스전 전원 N빵 / 친선전 개인 회복' },
+          { id: 'pr2', name: '성스러운 빛 (B)', type: 'heal', tier: 'B', cost: 15, min: 14, max: 22, icon: '💚', desc: '개인 체력을 회복' },
+          { id: 'pr3', name: '마나의 축복 (A)', type: 'mana', tier: 'A', cost: 0, min: 28, max: 44, icon: '🌊', desc: '보스전 전원 N빵 / 친선전 개인 마나' },
+          { id: 'pr4', name: '기도의 샘 (B)', type: 'mana', tier: 'B', cost: 0, min: 14, max: 22, icon: '💧', desc: '개인 마나 회복' },
         ],
       },
       assassin: {
@@ -527,12 +509,46 @@
         startMana: 80,
         color: 'from-slate-500/20 to-violet-500/10 border-violet-400/50',
         desc: '치명적인 기습 공격으로 폭발적인 피해를 입히는 암살자',
-        // [랜덤 계수 수정 영역] 딜 계수 최대 30 기준, 방어/힐 계수 밸런스 조정
+        // 5. 암살자 (공격A, 공격B, 마나회복B, 방어B)
         skills: [
-          { id: 'as1', name: '기습 찌르기', type: 'attack', cost: 15, min: 13, max: 20, icon: '🔪', desc: '빈틈을 노린 빠른 일격' },
-          { id: 'as2', name: '암살의 표식', type: 'attack', cost: 27, min: 21, max: 30, icon: '💀', desc: '치명적인 급소 피해' },
-          { id: 'as3', name: '그림자 장막', type: 'shield', cost: 16, min: 9, max: 15, icon: '🌑', desc: '어둠 속으로 몸을 숨김' },
-          { id: 'as4', name: '독 해독', type: 'heal', cost: 18, min: 8, max: 14, icon: '🧪', desc: '체력을 응급 회복' },
+          { id: 'as1', name: '암살의 표식 (A)', type: 'attack', tier: 'A', cost: 27, min: 21, max: 30, icon: '💀', desc: '치명적인 급소 피해' },
+          { id: 'as2', name: '기습 찌르기 (B)', type: 'attack', tier: 'B', cost: 14, min: 12, max: 18, icon: '🔪', desc: '빈틈을 노린 빠른 일격' },
+          { id: 'as3', name: '어둠의 호흡 (B)', type: 'mana', tier: 'B', cost: 0, min: 14, max: 22, icon: '💧', desc: '개인 마나 회복' },
+          { id: 'as4', name: '그림자 장막 (B)', type: 'shield', tier: 'B', cost: 14, min: 10, max: 16, icon: '🌑', desc: '개인에게 보호막(중첩)' },
+        ],
+      },
+      archer: {
+        id: 'archer',
+        name: '궁수',
+        icon: '🏹',
+        imageUrl: '', // 예: './images/archer.png'
+        maxHp: 80,
+        startMana: 95,
+        color: 'from-lime-500/20 to-green-500/10 border-lime-400/50',
+        desc: '날카로운 화살과 빠른 연사로 적을 제압하는 원거리 딜러',
+        // 6. 궁수 (공격A, 공격B, 방어B, 힐B)
+        skills: [
+          { id: 'a1', name: '연속 화살 (A)', type: 'attack', tier: 'A', cost: 24, min: 18, max: 28, icon: '🏹', desc: '화살을 퍼부어 큰 피해' },
+          { id: 'a2', name: '정밀 사격 (B)', type: 'attack', tier: 'B', cost: 14, min: 11, max: 18, icon: '🎯', desc: '급소를 노린 정확한 사격' },
+          { id: 'a3', name: '바람의 회피 (B)', type: 'shield', tier: 'B', cost: 14, min: 10, max: 16, icon: '🍃', desc: '개인에게 보호막(중첩)' },
+          { id: 'a4', name: '사냥꾼의 휴식 (B)', type: 'heal', tier: 'B', cost: 15, min: 10, max: 15, icon: '🌿', desc: '개인 체력을 회복' },
+        ],
+      },
+      alchemist: {
+        id: 'alchemist',
+        name: '연금술사',
+        icon: '🧪',
+        imageUrl: '', // 예: './images/alchemist.png'
+        maxHp: 90,
+        startMana: 110,
+        color: 'from-cyan-500/20 to-teal-500/10 border-cyan-400/50',
+        desc: '비약으로 파티의 마나를 폭풍 수급하는 전략 서포터',
+        // 7. 연금술사 (마나회복A, 마나회복B, 공격B, 방어B)
+        skills: [
+          { id: 'al1', name: '마나 폭풍 비약 (A)', type: 'mana', tier: 'A', cost: 0, min: 30, max: 46, icon: '🌊', desc: '보스전 전원 N빵 / 친선전 개인 마나' },
+          { id: 'al2', name: '에테르 물약 (B)', type: 'mana', tier: 'B', cost: 0, min: 15, max: 24, icon: '🧪', desc: '개인 마나 회복' },
+          { id: 'al3', name: '산성 플라스크 (B)', type: 'attack', tier: 'B', cost: 14, min: 11, max: 18, icon: '💥', desc: '단일 대상에게 화학 피해' },
+          { id: 'al4', name: '연금 보호막 (B)', type: 'shield', tier: 'B', cost: 14, min: 11, max: 18, icon: '🛡️', desc: '개인에게 보호막(중첩)' },
         ],
       },
     };
@@ -1231,8 +1247,12 @@
       } else if (!isMyTurn) {
         guideBanner.textContent = `⏳ 상대방(${activePlayer ? activePlayer.name : ''})의 턴입니다...`;
       } else if (selectedCard) {
-        const targetLabel = selectedCard.type === 'attack' ? '공격할 대상' : '버프/힐을 줄 대상';
-        guideBanner.textContent = `✨ [${selectedCard.name}] 선택됨 → ${targetLabel}을 클릭하세요!`;
+        if (state.mode === 'boss' && selectedCard.tier === 'A' && selectedCard.type !== 'attack') {
+          guideBanner.textContent = `✨ [${selectedCard.name}] 선택됨 → 살아있는 파티원 아무나 클릭하면 전원에게 N빵 적용!`;
+        } else {
+          const targetLabel = selectedCard.type === 'attack' ? '공격할 대상' : '효과를 줄 대상';
+          guideBanner.textContent = `✨ [${selectedCard.name}] 선택됨 → ${targetLabel}을 클릭하세요!`;
+        }
       } else if (activePlayer && activePlayer.deck.every(c => activePlayer.mana < c.cost)) {
         guideBanner.textContent = '💧 마나가 부족합니다! [턴 넘기기]를 눌러주세요.';
       } else {
@@ -1281,7 +1301,7 @@
         let isHealTarget = false;
 
         if (selectedCard && p.alive) {
-          if (selectedCard.type === 'heal' || selectedCard.type === 'shield') {
+          if (selectedCard.type === 'heal' || selectedCard.type === 'shield' || selectedCard.type === 'mana') {
             isHealTarget = true;
           } else if (selectedCard.type === 'attack' && state.mode === 'pvp' && idx !== state.turnIndex) {
             isTargetable = true;
@@ -1349,9 +1369,10 @@
           const isSelected = state.selectedCardIdx === idx;
 
           const typeColors = {
-            attack: { border: 'border-rose-500/70', bg: 'from-rose-950/90 to-slate-900', badge: 'bg-rose-500/20 text-rose-300', label: '공격' },
-            shield: { border: 'border-sky-500/70', bg: 'from-sky-950/90 to-slate-900', badge: 'bg-sky-500/20 text-sky-300', label: '방어' },
-            heal:   { border: 'border-emerald-500/70', bg: 'from-emerald-950/90 to-slate-900', badge: 'bg-emerald-500/20 text-emerald-300', label: '회복' },
+            attack: { border: 'border-rose-500/70', bg: 'from-rose-950/90 to-slate-900', badge: 'bg-rose-500/20 text-rose-300', label: `공격${card.tier || ''}` },
+            shield: { border: 'border-sky-500/70', bg: 'from-sky-950/90 to-slate-900', badge: 'bg-sky-500/20 text-sky-300', label: `방어${card.tier || ''}` },
+            heal:   { border: 'border-emerald-500/70', bg: 'from-emerald-950/90 to-slate-900', badge: 'bg-emerald-500/20 text-emerald-300', label: `회복${card.tier || ''}` },
+            mana:   { border: 'border-cyan-500/70', bg: 'from-cyan-950/90 to-slate-900', badge: 'bg-cyan-500/20 text-cyan-300', label: `마나${card.tier || ''}` },
           }[card.type];
 
           const btn = document.createElement('button');
@@ -1433,56 +1454,67 @@
           addLog(`<strong>${caster.name}</strong> → [${card.name}] 사용! <span class="text-rose-400">${targetPlayer.name}</span>에게 <strong>${card.value}</strong> 피해!`);
         } else if (card.type === 'shield') {
           caster.mana -= card.cost;
-          targetPlayer.shield += card.value;
           playSound('shield');
-          spawnFloatingText(`unit-${targetPlayer.id}`, `+🛡️${card.value}`, 'text-sky-300');
-          addLog(`<strong>${caster.name}</strong> → [${card.name}] 사용! <span class="text-sky-300">${targetPlayer.name}</span>에게 보호막 <strong>+${card.value}</strong>!`);
+          if (state.mode === 'boss' && card.tier === 'A') {
+            const aliveAll = state.players.filter(p => p.alive);
+            const share = Math.max(1, Math.floor(card.value / aliveAll.length));
+            aliveAll.forEach(p => {
+              p.shield += share; // 방어막 덧셈 중첩
+              spawnFloatingText(`unit-${p.id}`, `+🛡️${share}`, 'text-sky-300');
+            });
+            addLog(`<strong>${caster.name}</strong> → [${card.name}] 사용! 파티원 전원 보호막 <strong>+${share}</strong>씩 획득! (총 ${card.value} N빵)`);
+          } else {
+            targetPlayer.shield += card.value; // 방어막 덧셈 중첩
+            spawnFloatingText(`unit-${targetPlayer.id}`, `+🛡️${card.value}`, 'text-sky-300');
+            addLog(`<strong>${caster.name}</strong> → [${card.name}] 사용! <span class="text-sky-300">${targetPlayer.name}</span>에게 보호막 <strong>+${card.value}</strong> 중첩!`);
+          }
         } else if (card.type === 'heal') {
           caster.mana -= card.cost;
-          const before = targetPlayer.hp;
-          targetPlayer.hp = Math.min(targetPlayer.maxHp, targetPlayer.hp + card.value);
-          const healed = targetPlayer.hp - before;
           playSound('heal');
-          spawnFloatingText(`unit-${targetPlayer.id}`, `+${healed} HP`, 'text-emerald-300');
-          addLog(`<strong>${caster.name}</strong> → [${card.name}] 사용! <span class="text-emerald-300">${targetPlayer.name}</span> 체력 <strong>+${healed}</strong> 회복!`);
+          if (state.mode === 'boss' && card.tier === 'A') {
+            const aliveAll = state.players.filter(p => p.alive);
+            const share = Math.max(1, Math.floor(card.value / aliveAll.length));
+            aliveAll.forEach(p => {
+              const before = p.hp;
+              p.hp = Math.min(p.maxHp, p.hp + share);
+              spawnFloatingText(`unit-${p.id}`, `+${p.hp - before} HP`, 'text-emerald-300');
+            });
+            addLog(`<strong>${caster.name}</strong> → [${card.name}] 사용! 파티원 전원 체력 <strong>+${share}</strong>씩 회복! (총 ${card.value} N빵)`);
+          } else {
+            const before = targetPlayer.hp;
+            targetPlayer.hp = Math.min(targetPlayer.maxHp, targetPlayer.hp + card.value);
+            const healed = targetPlayer.hp - before;
+            spawnFloatingText(`unit-${targetPlayer.id}`, `+${healed} HP`, 'text-emerald-300');
+            addLog(`<strong>${caster.name}</strong> → [${card.name}] 사용! <span class="text-emerald-300">${targetPlayer.name}</span> 체력 <strong>+${healed}</strong> 회복!`);
+          }
+        } else if (card.type === 'mana') {
+          caster.mana -= card.cost;
+          playSound('heal');
+          if (state.mode === 'boss' && card.tier === 'A') {
+            const aliveAll = state.players.filter(p => p.alive);
+            const share = Math.max(1, Math.floor(card.value / aliveAll.length));
+            aliveAll.forEach(p => {
+              const before = p.mana;
+              p.mana = Math.min(p.maxMana, p.mana + share);
+              spawnFloatingText(`unit-${p.id}`, `+${p.mana - before} MP`, 'text-cyan-300');
+            });
+            addLog(`<strong>${caster.name}</strong> → [${card.name}] 사용! 파티원 전원 마나 <strong>+${share}</strong>씩 회복! (총 ${card.value} N빵)`);
+          } else {
+            const before = targetPlayer.mana;
+            targetPlayer.mana = Math.min(targetPlayer.maxMana, targetPlayer.mana + card.value);
+            const gained = targetPlayer.mana - before;
+            spawnFloatingText(`unit-${targetPlayer.id}`, `+${gained} MP`, 'text-cyan-300');
+            addLog(`<strong>${caster.name}</strong> → [${card.name}] 사용! <span class="text-cyan-300">${targetPlayer.name}</span> 마나 <strong>+${gained}</strong> 회복!`);
+          }
         }
       }
 
-      state.selectedCardIdx = null;
-      checkGameOver();
-      renderBattle();
-    }
-
-    function applyDamage(target, amount, elementId) {
-      let remaining = amount;
-      if (target.shield > 0) {
-        const absorbed = Math.min(target.shield, remaining);
-        target.shield -= absorbed;
-        remaining -= absorbed;
-      }
-      target.hp = Math.max(0, target.hp - remaining);
-      if (target.hp === 0 && target.alive !== undefined) {
-        target.alive = false;
-      }
-      triggerHitEffect(elementId);
-      spawnFloatingText(elementId, `-${amount}`, 'text-rose-400');
-    }
-
-    /**
-     * =========================================================================
-     * 6. 턴 진행 & 보스 행동
-     * =========================================================================
-     */
-    function endPlayerTurn() {
-      if (state.busy || state.gameOver) return;
-      playSound('click');
       state.selectedCardIdx = null;
       const ended = checkGameOver();
       renderBattle();
       syncRoomToCloud();
 
       if (!ended) {
-        // 카드 사용 후 타격/힐 연출을 잠깐 보여준 뒤(400ms) 자동으로 다음 플레이어 턴으로 전환
         state.busy = true;
         clearBossTimer();
         state.bossTimer = setTimeout(() => {
@@ -1720,7 +1752,7 @@
 
     // 👇 VS Code 라이브 서버용: 파이어베이스 콘솔에서 복사한 firebaseConfig 값을 여기에 붙여넣으세요!
     const LOCAL_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyDIAg2wY0Xsm0Mlz34HqGIW1lwH6SBhAAg",
+       apiKey: "AIzaSyDIAg2wY0Xsm0Mlz34HqGIW1lwH6SBhAAg",
   authDomain: "iloveu-tigerts.firebaseapp.com",
   projectId: "iloveu-tigerts",
   storageBucket: "iloveu-tigerts.firebasestorage.app",
